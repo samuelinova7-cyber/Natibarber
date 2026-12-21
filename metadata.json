@@ -1,0 +1,6 @@
+{
+  "name": "Nati Barber Barbearia",
+  "description": "Estilo, precisão na tesoura e atendimento de excelência no Alto Boqueirão, Curitiba. Agende seu horário ou assine o plano mensal ilimitado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
