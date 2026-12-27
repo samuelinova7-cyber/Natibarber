@@ -28,7 +28,10 @@ export interface SubscriptionPlan {
   titlePrefix: string;
   titleHighlight: string;
   name: string;
+  billingLabel: string;
   description: string;
+  features: string[];
+  ctaLabel: string;
   priceInteger: string;
   priceCents: string;
   price: string;
@@ -42,12 +45,20 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     id: 'corte',
     titlePrefix: 'Plano',
     titleHighlight: 'Corte',
-    name: 'Plano Corte',
-    description: 'Corte profissional com acabamento perfeito.',
+    name: 'Corte',
+    billingLabel: 'Faturamento mensal',
+    description: 'Corte profissional com acabamento perfeito para manter o visual sempre alinhado.',
+    features: [
+      'Corte social, degradê ou na tesoura',
+      'Cortes ilimitados durante todo o mês',
+      'Acabamento limpo em cada atendimento',
+      'Agendamento prévio pelo WhatsApp',
+    ],
+    ctaLabel: 'Assinar Corte',
     priceInteger: '69',
     priceCents: ',90',
     price: 'R$ 69,90',
-    period: '/mês',
+    period: '/ mês',
     whatsappMessage:
       'Olá! Tenho interesse em assinar o Plano Corte (R$ 69,90/mês) na Nati Barber Barbearia.',
   },
@@ -55,13 +66,21 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     id: 'barba',
     titlePrefix: 'Plano',
     titleHighlight: 'Barba',
-    name: 'Plano Barba',
-    description: 'Barba alinhada e estilo em dia.',
+    name: 'Barba',
+    billingLabel: 'Faturamento mensal',
+    description: 'Barba alinhada e estilo em dia com modelagem precisa na navalha.',
+    features: [
+      'Barba modelada e alinhada na navalha',
+      'Atendimentos ilimitados durante o mês',
+      'Contorno limpo e finalização caprichada',
+      'Atendimento prioritário via WhatsApp',
+    ],
+    ctaLabel: 'Assinar agora',
     priceInteger: '74',
     priceCents: ',90',
     price: 'R$ 74,90',
-    period: '/mês',
-    featuredLabel: 'Mais Escolhido',
+    period: '/ mês',
+    featuredLabel: 'MAIS ESCOLHIDO',
     whatsappMessage:
       'Olá! Tenho interesse em assinar o Plano Barba (R$ 74,90/mês) na Nati Barber Barbearia.',
   },
@@ -69,12 +88,20 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     id: 'corte-barba',
     titlePrefix: 'Plano',
     titleHighlight: 'Corte + Barba',
-    name: 'Plano Corte + Barba',
-    description: 'O combo perfeito para um visual completo.',
+    name: 'Corte + Barba',
+    billingLabel: 'Faturamento mensal',
+    description: 'O combo perfeito para um visual completo com economia real todo mês.',
+    features: [
+      'Corte e barba ilimitados no mês',
+      'Precisão na tesoura e na navalha',
+      'Economia real frente ao valor avulso',
+      'Horário reservado sem espera na cadeira',
+    ],
+    ctaLabel: 'Contratar agora',
     priceInteger: '134',
     priceCents: ',90',
     price: 'R$ 134,90',
-    period: '/mês',
+    period: '/ mês',
     whatsappMessage:
       'Olá! Tenho interesse em assinar o Plano Corte + Barba (R$ 134,90/mês) na Nati Barber Barbearia.',
   },

@@ -1063,6 +1063,586 @@
     0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
+/* Preço Quadriculado — Nati Barber Plans Section */
+.pq-pricing-section {
+  position: relative;
+  width: 100%;
+  background: #070708;
+  color: #ffffff;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pq-pricing-section .grid-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.pq-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 10%,
+    rgba(10, 10, 12, 0) 0%,
+    rgba(6, 6, 8, 0.6) 80%,
+    rgba(5, 5, 6, 0.95) 100%
+  );
+}
+
+.pq-pricing-page {
+  position: relative;
+  z-index: 5;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 4vw 86px 6vw;
+}
+
+.pq-pricing-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6vw;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.pq-pricing-header {
+  flex-shrink: 0;
+  z-index: 6;
+}
+
+.pq-pricing-title {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(3.2rem, 5.2vw, 4.8rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  user-select: none;
+}
+
+.pq-pricing-title span {
+  display: block;
+  font-weight: 500;
+  color: #f0f0f4;
+  letter-spacing: -0.035em;
+  margin-top: 4px;
+}
+
+.pq-pricing-subtitle {
+  margin-top: 20px;
+  max-width: 24ch;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #8b8b93;
+}
+
+.pq-pricing-cards-wrapper {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+.pq-pricing-cards {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 36px 48px 36px 10px;
+  margin-top: -16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pq-pricing-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.pq-pricing-card {
+  position: relative;
+  flex: 0 0 350px;
+  min-width: 330px;
+  background: rgba(18, 18, 20, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(230, 105, 30, 0.15);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.pq-pricing-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(245, 125, 45, 0.35);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.85),
+    0 0 25px rgba(230, 105, 30, 0.12);
+}
+
+.pq-pricing-card.is-featured {
+  background: radial-gradient(
+    ellipse 95% 65% at 65% 0%,
+    rgba(220, 100, 25, 0.38) 0%,
+    rgba(140, 50, 10, 0.12) 50%,
+    rgba(18, 18, 20, 0.88) 85%
+  );
+  border-color: rgba(240, 115, 35, 0.4);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 0 35px rgba(225, 95, 25, 0.18),
+    inset 0 1px 0 rgba(255, 180, 120, 0.3);
+}
+
+.pq-pricing-card.is-featured:hover {
+  border-color: rgba(255, 140, 55, 0.58);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.88),
+    0 0 42px rgba(230, 105, 30, 0.28),
+    inset 0 1px 0 rgba(255, 195, 140, 0.38);
+}
+
+.pq-featured-glow {
+  position: absolute;
+  top: -60px;
+  left: 20%;
+  right: -20px;
+  height: 160px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 135, 45, 0.35) 0%,
+    rgba(200, 80, 15, 0.15) 50%,
+    transparent 75%
+  );
+  filter: blur(25px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pq-card-inner {
+  position: relative;
+  z-index: 2;
+  padding: 34px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pq-card-header {
+  margin-bottom: 24px;
+}
+
+.pq-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pq-plan-name {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pq-popular-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f79442;
+  border: 1px solid rgba(245, 130, 45, 0.55);
+  background: rgba(215, 95, 20, 0.16);
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(230, 100, 25, 0.18);
+  white-space: nowrap;
+}
+
+.pq-billing-label {
+  font-size: 0.82rem;
+  color: #8b8b93;
+  margin-top: 4px;
+  letter-spacing: -0.01em;
+}
+
+.pq-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pq-price-currency {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #ffffff;
+  transform: translateY(-4px);
+  margin-right: 3px;
+}
+
+.pq-price-amount {
+  font-size: 3.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pq-price-cents {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #f0f0f4;
+  letter-spacing: -0.02em;
+}
+
+.pq-price-period {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #8b8b93;
+  margin-left: 4px;
+}
+
+.pq-plan-desc {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #8b8b93;
+  margin-bottom: 30px;
+  min-height: 38px;
+}
+
+.pq-feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 38px;
+  flex-grow: 1;
+}
+
+.pq-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #cfcfd5;
+  line-height: 1.35;
+}
+
+.pq-check-circle {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 999px;
+  border: 1.5px solid #d9691e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff8533;
+}
+
+.pq-check-circle svg {
+  width: 10px;
+  height: 10px;
+}
+
+.pq-card-action {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pq-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  clip-path: polygon(14px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 14px);
+  border-radius: 0 12px 12px 0;
+  background: rgba(28, 28, 30, 0.85);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.pq-action-btn:hover {
+  background: rgba(42, 42, 46, 0.95);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.pq-action-btn.is-featured {
+  background: linear-gradient(135deg, #87340b 0%, #521c05 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 120, 45, 0.45),
+    0 6px 20px rgba(160, 50, 10, 0.35);
+}
+
+.pq-action-btn.is-featured:hover {
+  background: linear-gradient(135deg, #a43f0e 0%, #692406 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 140, 50, 0.6),
+    0 8px 24px rgba(220, 80, 20, 0.5);
+  transform: translateY(-2px);
+}
+
+.pq-action-btn:active {
+  transform: translateY(1px);
+}
+
+.pq-action-btn:focus-visible {
+  outline: 2px solid #ff7e29;
+  outline-offset: 2px;
+}
+
+.pq-dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pq-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pq-dot.is-active {
+  width: 26px;
+  background: #e66a1f;
+  box-shadow: 0 0 12px rgba(230, 105, 30, 0.7);
+}
+
+.pq-rules-bar {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1600px;
+  margin: 14px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 28px;
+  list-style: none;
+  font-size: 0.8rem;
+  color: #8b8b93;
+}
+
+.pq-rules-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pq-rules-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e66a1f;
+  box-shadow: 0 0 8px rgba(230, 106, 31, 0.65);
+}
+
+/* Tablet layout (769px – 1024px): horizontal scroll-snap carousel with dots */
+@media (max-width: 1024px) {
+  .pq-pricing-page {
+    padding: 50px 24px 60px;
+    justify-content: flex-start;
+  }
+
+  .pq-pricing-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .pq-pricing-title {
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+  }
+
+  .pq-pricing-subtitle {
+    max-width: 42ch;
+    margin-top: 12px;
+  }
+
+  .pq-pricing-cards-wrapper {
+    width: 100%;
+  }
+
+  .pq-pricing-cards {
+    scroll-snap-type: x mandatory;
+    padding-left: 16px;
+    padding-right: 32px;
+  }
+
+  .pq-pricing-card {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .pq-dots {
+    display: flex;
+  }
+}
+
+/* Mobile layout (<= 768px): vertical centered stack, dots hidden */
+@media (max-width: 768px) {
+  .pq-pricing-page {
+    padding: 50px 20px 60px;
+    min-height: auto;
+    height: auto;
+  }
+
+  .pq-pricing-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .pq-pricing-header {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pq-pricing-title {
+    font-size: clamp(2.4rem, 9vw, 3.2rem);
+  }
+
+  .pq-pricing-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pq-pricing-cards-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .pq-pricing-cards {
+    flex-direction: column;
+    align-items: center;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+    padding: 12px 0 20px;
+    margin: 0 auto;
+  }
+
+  .pq-pricing-card {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .pq-dots {
+    display: none !important;
+  }
+}
+
+/* Small mobile (<= 480px) */
+@media (max-width: 480px) {
+  .pq-pricing-page {
+    padding: 40px 16px 50px;
+  }
+
+  .pq-pricing-title {
+    font-size: 2.3rem;
+  }
+
+  .pq-pricing-cards {
+    gap: 20px;
+  }
+
+  .pq-pricing-card {
+    border-radius: 20px;
+  }
+
+  .pq-card-inner {
+    padding: 26px 20px 22px;
+  }
+
+  .pq-price-amount {
+    font-size: 2.75rem;
+  }
+
+  .pq-feature-list {
+    gap: 13px;
+    margin-bottom: 26px;
+  }
+
+  .pq-feature-item {
+    font-size: 0.8rem;
+  }
+
+  .pq-card-action {
+    width: 100%;
+  }
+
+  .pq-action-btn {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 0.85rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
